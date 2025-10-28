@@ -48,7 +48,6 @@ Ejemplo:
     });
 
     if (!groqResponse.ok) {
-      const errorText = await groqResponse.text();
       throw new Error(`Groq API error: ${groqResponse.status}`);
     }
 
@@ -61,7 +60,9 @@ Ejemplo:
       success: true
     });
 
-  } catch (error: any) {
+  } catch (error: unknown) {
+    console.error('Error generating gift suggestion:', error);
+    
     const mockSuggestions = `Basado en los datos proporcionados, aquí tienes 3 sugerencias:
 
 🎁 Cafetera French Press - $25-40

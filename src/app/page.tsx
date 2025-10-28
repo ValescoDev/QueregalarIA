@@ -84,8 +84,9 @@ export default function HomePage() {
       }
 
       setAiResult(result);
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err: unknown) {
+      const errorMessage = err instanceof Error ? err.message : 'Error desconocido';
+      setError(errorMessage);
     } finally {
       setIsLoading(false);
     }
